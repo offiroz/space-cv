@@ -110,12 +110,16 @@ export default function Launchpad() {
         ))}
       </motion.div>
 
-      {/* CTA button */}
+      {/* CTA buttons */}
       <motion.div
         initial={{ opacity: 0, scale: 0.85 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 1.2, duration: 0.5, type: "spring", stiffness: 200 }}
+        style={{ display: "flex", gap: 14, flexWrap: "wrap", justifyContent: "center" }}
       >
+        <Link href="/hangar" className="step-btn done" style={{ textDecoration: "none", fontSize: 14, padding: "12px 28px" }}>
+          🛠 &nbsp;The Hangar
+        </Link>
         <Link href="/airlock" className="btn-launch" style={{ textDecoration: "none" }}>
           🚀 &nbsp;Launch Mission
         </Link>

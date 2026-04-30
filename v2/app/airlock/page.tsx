@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import GalaxyBackground from "@/components/GalaxyBackground";
 import Astronaut from "@/components/Astronaut";
+import { loadResume } from "@/lib/storage";
 
 // ─── Types ────────────────────────────────────────
 
@@ -118,6 +119,16 @@ export default function Airlock() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [done, setDone] = useState<Set<Step>>(new Set());
+  const [hangarLoaded, setHangarLoaded] = useState(false);
+
+  // Auto-load base resume from Hangar
+  useEffect(() => {
+    const stored = loadResume();
+    if (stored) {
+      setResume(stored);
+      setHangarLoaded(true);
+    }
+  }, []);
 
   const markDone = (s: Step) => setDone((prev) => new Set([...prev, s]));
 
@@ -252,16 +263,27 @@ export default function Airlock() {
         >
           Space<span style={{ color: "#e85d75" }}>CV</span>
         </Link>
-        <span
-          style={{
-            fontFamily: "var(--font-space-mono), monospace",
-            fontSize: 11,
-            color: "rgba(100,200,255,0.6)",
-            letterSpacing: "0.1em",
-          }}
-        >
-          MISSION CONTROL
-        </span>
+        <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+          {hangarLoaded && (
+            <span
+              style={{
+                fontFamily: "var(--font-space-mono), monospace",
+                fontSize: 11,
+                color: "#64c8ff",
+                background: "rgba(100,200,255,0.1)",
+                border: "1px solid rgba(100,200,255,0.3)",
+                borderRadius: 50,
+                padding: "4px 12px",
+                letterSpacing: "0.08em",
+              }}
+            >
+              🛠 HANGAR LOADED
+            </span>
+          )}
+          <Link href="/hangar" className="step-btn" style={{ textDecoration: "none", fontSize: 11 }}>
+            🛠 Hangar
+          </Link>
+        </div>
       </div>
 
       {/* Step navigation */}
