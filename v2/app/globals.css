@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-space-deep: #06101f;
+  --color-space-navy: #0f2744;
+  --color-space-blue: #1e3a5f;
+  --color-cream: #f5f0e8;
+  --color-cream-dark: #e8e0d0;
+  --color-accent: #e85d75;
+  --color-gold: #f0c040;
+  --color-sky-space: #64c8ff;
+}
+
+body {
+  font-family: var(--font-playfair), Georgia, serif;
+  direction: rtl;
+  background: #06101f;
+  color: #f5f0e8;
+}
+
+/* ─── Animations ──────────────────────────────── */
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(1); }
+  50%       { opacity: 1;    transform: scale(1.4); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-14px); }
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+@keyframes scanline {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* ─── Reusable classes ────────────────────────── */
+
+.cream-card {
+  background: rgba(245, 240, 232, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(245, 240, 232, 0.25);
+  border-radius: 16px;
+  color: #0f2744;
+}
+
+.font-mono {
+  font-family: var(--font-space-mono), "Courier New", monospace;
+}
+
+.glow-sky {
+  text-shadow: 0 0 24px rgba(100, 200, 255, 0.7), 0 0 48px rgba(100, 200, 255, 0.3);
+}
+
+.glow-accent {
+  box-shadow: 0 0 20px rgba(232, 93, 117, 0.45), 0 0 40px rgba(232, 93, 117, 0.2);
+}
+
+.btn-launch {
+  background: linear-gradient(135deg, #e85d75, #c0395a);
+  color: white;
+  font-family: var(--font-space-mono), monospace;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 14px 40px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-launch:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(232, 93, 117, 0.5);
+}
+
+.btn-launch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.step-btn {
+  font-family: var(--font-space-mono), monospace;
+  font-size: 13px;
+  padding: 10px 20px;
+  border-radius: 50px;
+  border: 1px solid rgba(245, 240, 232, 0.3);
+  background: rgba(245, 240, 232, 0.08);
+  color: rgba(245, 240, 232, 0.6);
+  cursor: pointer;
+  transition: all 0.25s;
+  white-space: nowrap;
+}
+
+.step-btn.active {
+  background: rgba(245, 240, 232, 0.95);
+  color: #0f2744;
+  border-color: rgba(245, 240, 232, 0.95);
+  box-shadow: 0 0 16px rgba(245, 240, 232, 0.3);
+}
+
+.step-btn.done {
+  background: rgba(100, 200, 255, 0.15);
+  border-color: rgba(100, 200, 255, 0.5);
+  color: #64c8ff;
+}
+
+.cv-textarea {
+  width: 100%;
+  min-height: 420px;
+  padding: 16px;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 15px;
+  line-height: 1.7;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1.5px solid rgba(15, 39, 68, 0.15);
+  border-radius: 10px;
+  color: #0f2744;
+  resize: vertical;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  direction: rtl;
+}
+
+.cv-textarea:focus {
+  outline: none;
+  border-color: #64c8ff;
+  box-shadow: 0 0 0 3px rgba(100, 200, 255, 0.18);
+}
+
+.cv-textarea[readonly] {
+  background: rgba(255, 255, 255, 0.75);
+  cursor: default;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(100, 200, 255, 0.2);
+  border-top-color: #64c8ff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
